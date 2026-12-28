@@ -27,6 +27,9 @@ $app = AppFactory::create();
 $dependencies = require(BASEPATH . '/config/dependencies.php');
 $dependencies($container, $app);
 
+// routerインスタンスの把握
+$container->set('router', $app->getRouteCollector());
+
 // ルーティングの読み込み
 $routes = require __DIR__ . '/../config/routes.php';
 $routes($app);
